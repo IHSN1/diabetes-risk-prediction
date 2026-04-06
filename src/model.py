@@ -1,0 +1,25 @@
+from sklearn.ensemble import RandomForestClassifier
+import joblib
+import os
+
+
+def train_model(X_train, y_train):
+    model = RandomForestClassifier(
+        n_estimators=100,
+        max_depth=6,
+        random_state=42
+    )
+    model.fit(X_train, y_train)
+    print("✅ Modèle Random Forest entraîné")
+    return model
+
+
+def save_model(model, scaler, path="models/random_forest.pkl"):
+    os.makedirs("models", exist_ok=True)
+    joblib.dump({"model": model, "scaler": scaler}, path)
+    print(f"✅ Modèle sauvegardé → {path}")
+
+
+def load_model(path="models/random_forest.pkl"):
+    data = joblib.load(path)
+    return data["model"], data["scaler"]
