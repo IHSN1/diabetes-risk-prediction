@@ -1,0 +1,6 @@
+model,recall,recall_std,precision,accuracy,roc_auc
+SVM,0.7635,0.0692,0.628,0.756,0.8352
+Random Forest,0.7572,0.0591,0.6336,0.7603,0.836
+Hist Gradient Boosting,0.7412,0.0721,0.6244,0.7518,0.8313
+Logistic Regression,0.7075,0.0601,0.6453,0.7583,0.8427
+Dummy,0.0,0.0,0.0,0.6515,0.5
