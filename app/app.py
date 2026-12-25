@@ -1,9 +1,10 @@
 import streamlit as st
-import numpy as np
+import pandas as pd
 import sys
 import os
 sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
 from src.model import load_model
+from src.preprocessing import clean_data
 
 st.set_page_config(page_title="Prédiction Diabète", page_icon="🩺", layout="centered")
 
@@ -19,6 +20,7 @@ model, scaler = get_model()
 
 # --- Formulaire ---
 st.subheader("Données du patient")
+st.write("Si une mesure (glucose, pression, peau, insuline, IMC) est inconnue, laissez 0.")
 
 col1, col2 = st.columns(2)
 
@@ -36,8 +38,19 @@ with col2:
 
 # --- Prédiction ---
 if st.button("🔍 Prédire", use_container_width=True):
-    input_data = np.array([[pregnancies, glucose, blood_pressure,
-                            skin_thickness, insulin, bmi, dpf, age]])
+    # Une ligne avec les mêmes colonnes que le dataset
+    input_data = pd.DataFrame([{
+        "Pregnancies": pregnancies,
+        "Glucose": glucose,
+        "BloodPressure": blood_pressure,
+        "SkinThickness": skin_thickness,
+        "Insulin": insulin,
+        "BMI": bmi,
+        "DiabetesPedigreeFunction": dpf,
+        "Age": age
+    }])
+    # Les 0 inconnus deviennent NaN, puis la médiane du train
+    input_data = clean_data(input_data)
     input_scaled = scaler.transform(input_data)
     prediction = model.predict(input_scaled)[0]
     probability = model.predict_proba(input_scaled)[0][1]
