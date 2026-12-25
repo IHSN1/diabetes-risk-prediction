@@ -4,9 +4,11 @@ import os
 
 
 def train_model(X_train, y_train):
+    # class_weight="balanced" donne plus de poids aux diabétiques, moins nombreux
     model = RandomForestClassifier(
-        n_estimators=100,
+        n_estimators=300,
         max_depth=6,
+        class_weight="balanced",
         random_state=42
     )
     model.fit(X_train, y_train)
