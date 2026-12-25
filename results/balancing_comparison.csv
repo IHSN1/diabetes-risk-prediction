@@ -1,0 +1,5 @@
+method,recall,recall_std,precision,accuracy,roc_auc
+Undersampling,0.7795,0.0561,0.624,0.7554,0.8331
+class_weight,0.7572,0.0591,0.6336,0.7603,0.836
+SMOTE,0.7532,0.069,0.6369,0.7619,0.8316
+Aucune,0.5544,0.0671,0.7056,0.7616,0.8332
