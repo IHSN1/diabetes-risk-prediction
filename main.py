@@ -3,7 +3,7 @@ import os
 sys.path.append(os.path.dirname(__file__))
 
 from src.preprocessing import load_data, clean_data, split_and_scale
-from src.model import train_model, save_model
+from src.model import train_model, save_model, THRESHOLD
 from src.evaluate import evaluate_model, plot_confusion_matrix, plot_feature_importance
 
 
@@ -30,7 +30,7 @@ def main():
     model = train_model(X_train, y_train)
 
     # 5. Évaluation
-    y_pred = evaluate_model(model, X_test, y_test)
+    y_pred = evaluate_model(model, X_test, y_test, THRESHOLD)
 
     # 6. Visualisations
     print("\n📈 Génération des graphiques...")
@@ -38,7 +38,7 @@ def main():
     plot_feature_importance(model, feature_names)
 
     # 7. Sauvegarde
-    save_model(model, scaler)
+    save_model(model, scaler, THRESHOLD)
 
     print("\n✅ Projet terminé avec succès !")
 

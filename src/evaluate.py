@@ -1,20 +1,27 @@
 from sklearn.metrics import (
     accuracy_score, f1_score, classification_report,
-    confusion_matrix, roc_auc_score
+    confusion_matrix, precision_score, recall_score, roc_auc_score
 )
 import matplotlib.pyplot as plt
 import seaborn as sns
 import numpy as np
 
 
-def evaluate_model(model, X_test, y_test):
-    y_pred = model.predict(X_test)
+def evaluate_model(model, X_test, y_test, threshold):
     y_prob = model.predict_proba(X_test)[:, 1]
+    # Diabétique si le score est supérieur ou égal au seuil
+    y_pred = (y_prob >= threshold).astype(int)
+    _, false_alerts, missed, _ = confusion_matrix(y_test, y_pred).ravel()
 
     print("\n📊 === ÉVALUATION DU MODÈLE ===")
+    print(f"  Seuil     : {threshold:.2f}")
+    print(f"  Recall    : {recall_score(y_test, y_pred):.4f}")
+    print(f"  Précision : {precision_score(y_test, y_pred):.4f}")
     print(f"  Accuracy  : {accuracy_score(y_test, y_pred):.4f}")
     print(f"  F1-Score  : {f1_score(y_test, y_pred):.4f}")
     print(f"  ROC-AUC   : {roc_auc_score(y_test, y_prob):.4f}")
+    print(f"  Diabétiques ratées : {missed}")
+    print(f"  Fausses alertes    : {false_alerts}")
     print("\n", classification_report(y_test, y_pred,
           target_names=["Non-diabétique", "Diabétique"]))
 

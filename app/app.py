@@ -16,7 +16,7 @@ st.markdown("Entrez les informations médicales du patient pour obtenir une pré
 def get_model():
     return load_model("models/random_forest.pkl")
 
-model, scaler = get_model()
+model, scaler, threshold = get_model()
 
 # --- Formulaire ---
 st.subheader("Données du patient")
@@ -52,16 +52,17 @@ if st.button("🔍 Prédire", use_container_width=True):
     # Les 0 inconnus deviennent NaN, puis la médiane du train
     input_data = clean_data(input_data)
     input_scaled = scaler.transform(input_data)
-    prediction = model.predict(input_scaled)[0]
     probability = model.predict_proba(input_scaled)[0][1]
 
     st.divider()
-    if prediction == 1:
+    # Risque si le score est supérieur ou égal au seuil
+    if probability >= threshold:
         st.error(f"⚠️ **Risque de diabète détecté**\n\nProbabilité : **{probability:.1%}**")
     else:
         st.success(f"✅ **Pas de diabète détecté**\n\nProbabilité de diabète : **{probability:.1%}**")
 
     st.progress(float(probability), text=f"Score de risque : {probability:.1%}")
+    st.caption(f"Seuil de décision : {threshold:.0%}")
 
 st.divider()
 st.caption("Modèle : Random Forest | Dataset : Pima Indians Diabetes")
