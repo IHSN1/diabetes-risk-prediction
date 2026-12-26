@@ -83,7 +83,7 @@ def plot_patient(final_score, table, threshold, path="results/shap_patient_examp
     # Rouge : augmente le score, bleu : diminue le score
     colors = ["#ec4647" if p > 0 else "#257de0" for p in data["points"]]
 
-    plt.figure(figsize=(9, 5))
+    fig = plt.figure(figsize=(9, 5))
     bars = plt.barh(labels, data["points"], color=colors, height=0.6)
     plt.bar_label(bars, labels=[f"{p:+.0f}" for p in data["points"]], padding=3)
     plt.axvline(0, color="black", linewidth=1)
@@ -97,8 +97,11 @@ def plot_patient(final_score, table, threshold, path="results/shap_patient_examp
     ], loc="lower right")
     plt.margins(x=0.1)
     plt.tight_layout()
-    plt.savefig(path)
+    # path=None : la figure n'est pas enregistrée (pour l'application)
+    if path is not None:
+        plt.savefig(path)
     plt.close()
+    return fig
 
 
 def main():
